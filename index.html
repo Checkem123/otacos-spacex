@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O’Tacos x SpaceX — Mission Tacos to Space (Démo)</title>
+    <meta name="description" content="Démo d’une campagne fictive : achetez un tacos O’Tacos, entrez votre code coupon, et tentez de gagner un voyage spatial avec SpaceX. Projet non officiel." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script src="https://cdn.jsdelivr.net/npm/smooth-scroll@16.1.3/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/smooth-scroll@16.1.3/dist/smooth-scroll.min.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <nav class="nav" aria-label="Navigation principale">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true"></div>
+                <div>
+                    <div>O’Tacos x SpaceX</div>
+                    <small>Mission Tacos to Space </small>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#concept">Concept</a>
+                <a href="#reglement">Règlement</a>
+                <a href="#participer">Participer</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<section class="hero" id="concept">
+    <div class="stars"></div><div class="stars2"></div><div class="stars3"></div>
+    <div class="container hero-grid">
+        <div>
+            <span class="badge"><span class="dot"></span> Edition limitée — J-<span id="dminus">28</span></span>
+            <h1>Gagnez un voyage spatial avec votre tacos préféré.</h1>
+            <p class="lead">
+                Campagne fictive: achetez un tacos chez O’Tacos, recevez un code coupon et enregistrez-le ici
+                pour participer au tirage au sort et tenter de remporter une place à bord d’un vol SpaceX.
+            </p>
+            <div class="meta">
+                <span>Campagne: <b id="period-text">—</b></span>
+                <span>Âge min.: <b>18+</b></span>
+                <span>Obligation d’achat: <b>Oui</b></span>
+            </div>
+            <div class="cta-row">
+                <a class="btn btn-primary" href="#participer">Je participe</a>
+                <a class="btn btn-secondary glassify" href="#reglement">Voir le règlement</a>
+            </div>
+        </div>
+        <div class="hero-card">
+            <div class="rocket" aria-hidden="true">
+                <!-- Simple Rocket SVG -->
+                <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rocketTitle rocketDesc">
+                    <title id="rocketTitle">Illustration de fusée</title>
+                    <desc id="rocketDesc">Une fusée stylisée décolle au milieu d’étoiles, thème O’Tacos.</desc>
+                    <defs>
+                        <!-- Dégradé de coque déjà présent -->
+                        <linearGradient id="hull" x1="0" x2="1">
+                            <stop offset="0" stop-color="#f6f6f6"/>
+                            <stop offset="1" stop-color="#dcdcdc"/>
+                        </linearGradient>
+
+                        <!-- AJOUT: dégradés pour la flamme -->
+                        <radialGradient id="flameGrad" cx="50%" cy="0%" r="100%">
+                            <stop offset="0%" stop-color="#fff9c4"/>
+                            <stop offset="40%" stop-color="#ffd54f"/>
+                            <stop offset="100%" stop-color="#F37021" stop-opacity="0.9"/>
+                        </radialGradient>
+                        <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#F37021" stop-opacity="0.6"/>
+                            <stop offset="100%" stop-color="#F37021" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <g transform="translate(210,240)">
+                        <!-- Body -->
+                        <path d="M0 -160 C 46 -120 58 -62 60 0 C 62 68 42 120 0 160 C -42 120 -62 68 -60 0 C -58 -62 -46 -120 0 -160Z" fill="url(#hull)" stroke="#bdbdbd" stroke-width="3"/>
+                        <!-- Window -->
+                        <circle cx="0" cy="-60" r="26" fill="#101423" stroke="#9cc4ff" stroke-width="4"/>
+                        <!-- Stripes -->
+                        <rect x="-60" y="2" width="120" height="18" rx="9" fill="url(#orange)" />
+                        <!-- Fins -->
+                        <path d="M-60,20 L-120,70 L-40,70 L-20,20Z" fill="#e6e6e6" stroke="#bdbdbd" stroke-width="3"/>
+                        <path d="M60,20 L120,70 L40,70 L20,20Z" fill="#e6e6e6" stroke="#bdbdbd" stroke-width="3"/>
+                        <!-- Flame -->
+                        <g class="flame">
+                            <path d="M-18,80 C -10,130 -10,170 0,190 C 10,170 10,130 18,80 Z" fill="url(#orange)" />
+                            <path d="M-10,90 C -6,120 -6,150 0,165 C 6,150 6,120 10,90 Z" fill="#ffd6b8" opacity=".8"/>
+                        </g>
+                    </g>
+                    <!-- Planets dots -->
+                    <circle cx="360" cy="40" r="8" fill="#caa6ff" opacity=".8"/>
+                    <circle cx="60" cy="70" r="4" fill="#9cc4ff" opacity=".7"/>
+                    <circle cx="380" cy="180" r="3" fill="#fff" opacity=".9"/>
+                    <!-- ... plus bas, juste avant </svg>, ajouter le groupe suivant.
+                         Ajuste la translation si besoin pour aligner parfaitement sous la tuyère. -->
+                    <g class="flame-anchor" transform="translate(210, 320)">
+                        <ellipse class="flame flame-1" cx="0" cy="28" rx="10" ry="30" fill="url(#flameGrad)"/>
+                        <ellipse class="flame flame-2" cx="0" cy="30" rx="7" ry="24" fill="url(#flameGrad)" opacity="0.85"/>
+                        <ellipse class="flame flame-3" cx="0" cy="32" rx="5" ry="20" fill="url(#flameGrad)" opacity="0.7"/>
+                        <ellipse class="flame-glow" cx="0" cy="30" rx="18" ry="14" fill="url(#glowGrad)" />
+                    </g>
+                </svg>
+            </div>
+            <div class="orbit"></div>
+            <div class="note">
+                Astuce: codes coupons au format <span class="tag">XXXX-XXXX-XXXX</span> (exemple fictif).
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="participation glassify">
+    <div class="container">
+        <h2 class="section-title">Participation</h2>
+        <p class="section-sub">Pour participer assurez vous de remplir ces conditons.</p>
+        <div class="rules">
+            <div class="rule">
+                <h4>Période</h4>
+                <p id="rule-period">—</p>
+            </div>
+            <div class="rule">
+                <h4>Participation</h4>
+                <p>Acheter un tacos O’Tacos participant, récupérer le code coupon sur le ticket/QR, puis l’enregistrer via le formulaire ci-dessous.</p>
+            </div>
+            <div class="rule">
+                <h4>Eligibilité</h4>
+                <p>Personnes majeures résidant dans le pays de la campagne. Une participation par code coupon.</p>
+            </div>
+            <div class="rule">
+                <h4>Dotation</h4>
+                <p>1 gagnant: une place pour un vol spatial partenaire (fictif). Déplacement, hébergement et assurances selon le règlement détaillé.</p>
+            </div>
+            <div class="rule">
+                <h4>Tirage au sort</h4>
+                <p>Effectué après la fin de la période. Le gagnant est contacté par email sous 10 jours.</p>
+            </div>
+            <div class="rule">
+                <h4>Mentions</h4>
+                <p>Campagne démo non officielle. “SpaceX” et “O’Tacos” sont des marques de leurs propriétaires respectifs.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="inscription">
+    <div class="container">
+        <h2 class="section-title">Inscription</h2>
+        <p class="section-sub">Entrez vos informations et votre code coupon. Aucun envoi en ligne: simulation locale.</p>
+
+        <div class="card">
+            <form id="entry-form" novalidate>
+                <div class="field">
+                    <label for="firstName">Prénom</label>
+                    <input id="firstName" name="firstName" type="text" placeholder="Ex. Camille" autocomplete="given-name" required />
+                    <div class="error-text" hidden>Veuillez saisir votre prénom.</div>
+                </div>
+
+                <div class="field">
+                    <label for="lastName">Nom</label>
+                    <input id="lastName" name="lastName" type="text" placeholder="Ex. Dupont" autocomplete="family-name" required />
+                    <div class="error-text" hidden>Veuillez saisir votre nom.</div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="nom@exemple.fr" autocomplete="email" inputmode="email" required />
+                    <div class="error-text" hidden>Merci d’indiquer un email valide.</div>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Téléphone (optionnel)</label>
+                    <input id="phone" name="phone" type="tel" placeholder="+33 X XX XX XX XX" autocomplete="tel" inputmode="tel" />
+                    <div class="help">Pour contacter le gagnant plus rapidement.</div>
+                </div>
+
+                <div class="field">
+                    <label for="coupon">Code coupon</label>
+                    <input id="coupon" name="coupon" type="text" placeholder="XXXX-XXXX-XXXX" pattern="^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$" required />
+                    <div class="help">Format: 3 blocs alphanumériques séparés par des tirets (exemple indicatif).</div>
+                    <div class="error-text" hidden>Format attendu: XXXX-XXXX-XXXX (lettres/chiffres en majuscules).</div>
+                </div>
+
+                <div class="field">
+                    <label for="store">Restaurant O’Tacos (optionnel)</label>
+                    <select id="store" name="store">
+                        <option value="">Sélectionnez…</option>
+                        <option>O’Tacos Paris Rivoli</option>
+                        <option>O’Tacos Lyon Bellecour</option>
+                        <option>O’Tacos Marseille Vieux-Port</option>
+                        <option>O’Tacos Lille Centre</option>
+                    </select>
+                </div>
+
+                <div class="field" style="grid-column:1/-1">
+                    <label for="ticket">Numéro de ticket (optionnel)</label>
+                    <input id="ticket" name="ticket" type="text" placeholder="Ex. TCK-000000" />
+                </div>
+
+                <div class="field" style="grid-column:1/-1">
+                    <label>
+                        <input type="checkbox" id="tos" required />
+                        J’ai lu et j’accepte le règlement de la campagne.
+                    </label>
+                    <div class="error-text" hidden>Vous devez accepter le règlement pour participer.</div>
+                </div>
+
+                <div class="field" style="grid-column:1/-1">
+                    <label>
+                        <input type="checkbox" id="optin" />
+                        J’accepte de recevoir des offres (optionnel).
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" id="submitBtn" type="submit">Enregistrer ma participation</button>
+                    <span id="entriesCount" class="help"></span>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section id="mentions">
+    <div class="container">
+        <h2 class="section-title">Règlement détaillé</h2>
+        <!-- Règlement détaillé (résumé) -->
+        <section class="footer-col" aria-labelledby="footer-reglement">
+            <h3 id="footer-reglement">Règlement détaillé (résumé)</h3>
+
+            <details class="legal-item">
+                <summary>Conditions d’utilisation</summary>
+                <div class="legal-content">
+                    <p>En accédant à <strong>[NOM_DU_SITE]</strong>, vous acceptez ces conditions. Si vous n’êtes pas d’accord, veuillez ne pas utiliser le service.</p>
+                    <ul>
+                        <li><strong>Objet du service:</strong> <em>[Décrivez brièvement votre service]</em>.</li>
+                        <li><strong>Compte et sécurité:</strong> vous êtes responsable de la confidentialité de vos identifiants et de l’activité réalisée via votre compte. Signalez tout accès non autorisé à <a href="mailto:[EMAIL_SUPPORT]">[EMAIL_SUPPORT]</a>.</li>
+                        <li><strong>Usage autorisé:</strong> interdiction de contourner les mesures de sécurité, d’extraire massivement des données, de perturber le service ou d’en faire un usage illégal.</li>
+                        <li><strong>Propriété intellectuelle:</strong> le contenu publié par <strong>[RAISON_SOCIALE]</strong> est protégé. Toute réutilisation nécessite une autorisation écrite préalable.</li>
+                        <li><strong>Contenu tiers et liens externes:</strong> des liens vers des sites tiers (ex. O’Tacos, SpaceX) sont fournis à titre informatif. Nous n’endossons pas leur contenu.</li>
+                        <li><strong>Disponibilité:</strong> le service est fourni “en l’état”. Des interruptions peuvent survenir pour maintenance ou raisons indépendantes de notre volonté.</li>
+                        <li><strong>Tarifs et paiement (si applicable):</strong> <em>[Modalités de prix, facturation, rétractation si e-commerce]</em>.</li>
+                        <li><strong>Limitation de responsabilité:</strong> dans la mesure permise par la loi, <strong>[RAISON_SOCIALE]</strong> ne saurait être responsable des dommages indirects, pertes de profits ou de données.</li>
+                        <li><strong>Modification des conditions:</strong> nous pouvons mettre à jour ces conditions. La date de dernière mise à jour figure ci-dessous.</li>
+                        <li><strong>Droit applicable et juridiction:</strong> ces conditions sont régies par le droit de <strong>[PAYS/JURIDICTION]</strong>. Tout litige relève des tribunaux compétents de <strong>[VILLE]</strong>.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="legal-item">
+                <summary>Politique de confidentialité</summary>
+                <div class="legal-content">
+                    <ul>
+                        <li><strong>Données collectées:</strong> identité (nom, email), usage (pages vues, logs), techniques (IP, navigateur), et, si nécessaire, paiement (<em>via prestataire</em>).</li>
+                        <li><strong>Finalités:</strong> fournir le service, support client, sécurité, statistiques, communication si consentie.</li>
+                        <li><strong>Bases légales:</strong> exécution du contrat, intérêt légitime (amélioration, sécurité), consentement (marketing, cookies non essentiels).</li>
+                        <li><strong>Durées de conservation:</strong> <em>[Renseigner les durées par catégorie de données]</em>.</li>
+                        <li><strong>Partage:</strong> avec des sous-traitants certifiés (hébergement, analytics, emailing) sous contrats conformes.</li>
+                        <li><strong>Transferts hors UE (si applicable):</strong> encadrés par des clauses contractuelles types ou mécanismes équivalents.</li>
+                        <li><strong>Vos droits:</strong> accès, rectification, effacement, opposition, limitation, portabilité, retrait du consentement, réclamation auprès de l’autorité compétente.</li>
+                        <li><strong>Sécurité:</strong> chiffrement en transit, contrôle d’accès, journaux d’audit, sauvegardes.</li>
+                        <li><strong>Contact DPO:</strong> <a href="mailto:[EMAIL_DPO]">[EMAIL_DPO]</a> (le cas échéant).</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="legal-item">
+                <summary>Mentions légales</summary>
+                <div class="legal-content">
+                    <ul>
+                        <li><strong>Éditeur:</strong> <strong>[RAISON_SOCIALE]</strong>, <strong>[FORME_JURIDIQUE]</strong>, capital <strong>[CAPITAL]</strong>, siège <strong>[ADRESSE_COMPLÈTE]</strong>.</li>
+                        <li><strong>RCS/SIREN:</strong> <strong>[NUMERO_RCS_SIREN]</strong> — <strong>TVA:</strong> <strong>[NUMERO_TVA]</strong>.</li>
+                        <li><strong>Directeur de la publication:</strong> <strong>[NOM_DIRECTEUR]</strong> — <strong>Contact:</strong> <a href="mailto:[EMAIL_SUPPORT]">[EMAIL_SUPPORT]</a>.</li>
+                        <li><strong>Hébergeur:</strong> <strong>[NOM_HEBERGEUR]</strong>, <strong>[ADRESSE_HEBERGEUR]</strong>, <strong>[TELEPHONE_HEBERGEUR]</strong>.</li>
+                        <li><strong>Propriété intellectuelle:</strong> marques et logos cités (ex. O’Tacos, SpaceX) appartiennent à leurs propriétaires respectifs.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="legal-item">
+                <summary>Cookies</summary>
+                <div class="legal-content">
+                    <ul>
+                        <li><strong>Types:</strong> essentiels (authentification, panier), préférences, mesure d’audience, marketing.</li>
+                        <li><strong>Gestion:</strong> vous pouvez modifier vos choix à tout moment via “Paramètres des cookies”.</li>
+                        <li><strong>Durées de vie:</strong> <em>[Essentiels: session/12 mois] [Analytics: 13 mois] [Marketing: 13 mois]</em>.</li>
+                        <li><strong>Tiers:</strong> <em>[ex. Analytics, Tag Manager, outil A/B test]</em> — voir leurs politiques.</li>
+                    </ul>
+                    <button type="button" id="cookie-prefs-inline" class="btn-link">Ouvrir les paramètres des cookies</button>
+                </div>
+            </details>
+
+            <details class="legal-item">
+                <summary>Réclamations & médiation</summary>
+                <div class="legal-content">
+                    <ul>
+                        <li><strong>Support:</strong> <a href="mailto:[EMAIL_SUPPORT]">[EMAIL_SUPPORT]</a> — délai de réponse cible: <strong>[X]</strong> jours ouvrés.</li>
+                        <li><strong>Médiation (si consommateur):</strong> <em>[Nom du médiateur]</em>, <em>[Site du médiateur]</em>.</li>
+                        <li><strong>Plateforme RLL:</strong> <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">ec.europa.eu/consumers/odr</a></li>
+                    </ul>
+                </div>
+            </details>
+
+            <p class="legal-disclaimer">
+                Résumé sans valeur contractuelle. Référez-vous aux versions complètes accessibles via les liens “Légal”.
+            </p>
+        </section>
+    </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="footer-top">
+        <section class="footer-brand">
+            <strong class="brand-name">[NOM_DU_SITE]</strong>
+            <p class="brand-tagline">Des infos fiables, une équipe réactive, et un service aux petits oignons.</p>
+        </section>
+
+        <nav class="footer-sections" aria-label="Pied de page">
+            <section class="footer-col" aria-labelledby="footer-liens">
+                <h3 id="footer-liens">Liens</h3>
+                <ul>
+                    <li><a href="/a-propos">À propos</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                    <li><a href="/support">Support</a></li>
+                </ul>
+            </section>
+
+            <section class="footer-col" aria-labelledby="footer-legal">
+                <h3 id="footer-legal">Légal</h3>
+                <ul>
+                    <li><a href="/conditions">Conditions d’utilisation</a></li>
+                    <li><a href="/confidentialite">Politique de confidentialité</a></li>
+                    <li><a href="/mentions-legales">Mentions légales</a></li>
+                    <li>
+                        <button type="button" id="cookie-prefs" class="linklike" aria-haspopup="dialog">
+                            Paramètres des cookies
+                        </button>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="footer-col" aria-labelledby="footer-externes">
+                <h3 id="footer-externes">Sites officiels</h3>
+                <ul>
+                    <li>
+                        <a href="https://www.o-tacos.com/" target="_blank" rel="noopener noreferrer" aria-label="Site officiel O'Tacos (ouvre un nouvel onglet)">
+                            O'Tacos
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.spacex.com/" target="_blank" rel="noopener noreferrer" aria-label="Site officiel SpaceX (ouvre un nouvel onglet)">
+                            SpaceX
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="footer-col" aria-labelledby="footer-social">
+                <h3 id="footer-social">Réseaux sociaux</h3>
+
+                <h4 class="social-heading">O'Tacos</h4>
+                <ul class="social-list">
+                    <li>
+                        <a href="[LIEN_X_OFFICIEL_OTACOS]" target="_blank" rel="noopener noreferrer" aria-label="Profil X (Twitter) O'Tacos (ouvre un nouvel onglet)" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path fill="currentColor" d="M18.244 3H21l-6.52 7.46L22 21h-5.5l-4.3-5.2L7.1 21H3l7.02-8.03L2 3h5.6l3.9 4.86L18.244 3zm-2.18 16h1.52L7.98 5h-1.6l9.684 14z"/></svg>
+                            X
+                        </a>
+                    </li>
+                    <li>
+                        <a href="[LIEN_FACEBOOK_OFFICIEL_OTACOS]" target="_blank" rel="noopener noreferrer" aria-label="Page Facebook O'Tacos (ouvre un nouvel onglet)" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path fill="currentColor" d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 4.98 3.64 9.1 8.4 9.94v-7.03H7.9v-2.9h2.38V9.73c0-2.35 1.4-3.65 3.54-3.65 1.02 0 2.08.18 2.08.18v2.3h-1.17c-1.15 0-1.51.72-1.51 1.45v1.74h2.57l-.41 2.9h-2.16V22c4.76-.84 8.4-4.96 8.4-9.94z"/></svg>
+                            Facebook
+                        </a>
+                    </li>
+                </ul>
+
+                <h4 class="social-heading">SpaceX</h4>
+                <ul class="social-list">
+                    <li>
+                        <a href="https://x.com/SpaceX" target="_blank" rel="noopener noreferrer" aria-label="Profil X (Twitter) SpaceX (ouvre un nouvel onglet)" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path fill="currentColor" d="M18.244 3H21l-6.52 7.46L22 21h-5.5l-4.3-5.2L7.1 21H3l7.02-8.03L2 3h5.6l3.9 4.86L18.244 3zm-2.18 16h1.52L7.98 5h-1.6l9.684 14z"/></svg>
+                            X
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.facebook.com/spacex" target="_blank" rel="noopener noreferrer" aria-label="Page Facebook SpaceX (ouvre un nouvel onglet)" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path fill="currentColor" d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 4.98 3.64 9.1 8.4 9.94v-7.03H7.9v-2.9h2.38V9.73c0-2.35 1.4-3.65 3.54-3.65 1.02 0 2.08.18 2.08.18v2.3h-1.17c-1.15 0-1.51.72-1.51 1.45v1.74h2.57l-.41 2.9h-2.16V22c4.76-.84 8.4-4.96 8.4-9.94z"/></svg>
+                            Facebook
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </nav>
+    </div>
+
+    <div class="footer-bottom">
+        <small>© <span id="year"></span> [NOM_DU_SITE]. Tous droits réservés. Dernière mise à jour: <time id="last-update" datetime="">[AAAA-MM-JJ]</time>.</small>
+    </div>
+</footer>
+
+<script>
+    // Année dynamique
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Date de dernière mise à jour (optionnel: synchronisez avec votre build)
+    const last = '[AAAA-MM-JJ]';
+    const timeEl = document.getElementById('last-update');
+    if (timeEl) {
+        timeEl.textContent = last;
+        timeEl.setAttribute('datetime', last);
+    }
+
+    // Cookie prefs (stub)
+    function openCookiePrefs() {
+        alert('Ouvrir le module de gestion des cookies ici.');
+    }
+    document.getElementById('cookie-prefs')?.addEventListener('click', openCookiePrefs);
+    document.getElementById('cookie-prefs-inline')?.addEventListener('click', openCookiePrefs);
+
+    // Accordéons: tout déployer / replier
+    const legalDetails = Array.from(document.querySelectorAll('.legal-item'));
+    document.querySelector('[data-accordion="expand"]')?.addEventListener('click', () => {
+        legalDetails.forEach(d => d.open = true);
+    });
+    document.querySelector('[data-accordion="collapse"]')?.addEventListener('click', () => {
+        legalDetails.forEach(d => d.open = false);
+    });
+</script>
+
+<script type="module">
+    // Utilitaires simples
+    const $ = (sel, ctx=document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+
+    // Paramètres de campagne (modifiez ici pour adapter les dates)
+    const campaign = {
+        start: new Date('2025-09-03T00:00:00Z'),
+        end:   new Date('2025-10-31T23:59:59Z')
+    };
+
+    // Mise à jour des textes de période et compteur J-xx
+    function formatDate(d){
+        return d.toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
+    }
+    function daysUntil(date){
+        const now = new Date();
+        const diff = date - now;
+        return Math.max(0, Math.ceil(diff / (1000*60*60*24)));
+    }
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Cards de la section Participation
+        document.querySelectorAll('#participer .card, #participer [class*="card"], #participer .panel, #participer .box, #participer .form-card, #participer .step-card, #participer .prize-card').forEach(el => {
+            el.classList.add('glassify');
+        });
+
+        // Cards de l’accordéon Règlement détaillé
+        document.querySelectorAll('#reglement details, #reglement .accordion-item, #reglement .card, #reglement [class*="card"]').forEach(el => {
+            el.classList.add('glassify');
+        });
+    });
+</script>
+</body>
+</html>

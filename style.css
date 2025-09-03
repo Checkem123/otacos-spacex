@@ -1,0 +1,451 @@
+:root{
+    --otacos-orange:#F37021;
+    --otacos-cream:#FFE8D6;
+    --ink:#0B0B0B;
+    --ink-2:#151515;
+    --space-1:#0b1026;
+    --space-2:#1c1140;
+    --space-3:#0d1b3d;
+    --white:#FFFFFF;
+    --muted:#B8B8B8;
+    --success:#2bb673;
+    --error:#ff4d4f;
+    --focus:#67a8ff;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+/* Assure que le document couvre au minimum toute la hauteur */
+html, body {
+    height: auto;
+    min-height: 100%;
+}
+
+/* On rend le fond de html transparent, le fond global passe sur body */
+html {
+    background: transparent;
+}
+
+/* Fond étoilé sur toute la page (même quand elle s’allonge) */
+body {
+    background-color: #050b1a;
+    background-image:
+        /* Étoiles couche fine (tile 1) */
+            url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><rect width='160' height='160' fill='none'/><g fill='%23ffffff' fill-opacity='.8'><circle cx='10' cy='20' r='.6'/><circle cx='25' cy='90' r='.6'/><circle cx='80' cy='40' r='.6'/><circle cx='120' cy='70' r='.6'/><circle cx='140' cy='10' r='.6'/></g><g fill='%23ffffff' fill-opacity='.5'><circle cx='50' cy='150' r='.5'/><circle cx='5' cy='140' r='.5'/><circle cx='100' cy='120' r='.5'/><circle cx='150' cy='90' r='.5'/><circle cx='70' cy='10' r='.5'/></g><g fill='%23ffffff' fill-opacity='.3'><circle cx='30' cy='40' r='.4'/><circle cx='90' cy='90' r='.4'/><circle cx='130' cy='130' r='.4'/><circle cx='40' cy='120' r='.4'/><circle cx='15' cy='60' r='.4'/></g></svg>"),
+                /* Étoiles couche légère (tile 2) */
+            url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='none'/><g fill='%23ffffff' fill-opacity='.75'><circle cx='30' cy='30' r='.6'/><circle cx='110' cy='20' r='.6'/><circle cx='160' cy='80' r='.6'/><circle cx='60' cy='120' r='.6'/><circle cx='190' cy='160' r='.6'/></g><g fill='%23ffffff' fill-opacity='.45'><circle cx='15' cy='170' r='.5'/><circle cx='85' cy='95' r='.5'/><circle cx='180' cy='40' r='.5'/><circle cx='120' cy='170' r='.5'/><circle cx='75' cy='55' r='.5'/></g><g fill='%23ffffff' fill-opacity='.28'><circle cx='50' cy='10' r='.4'/><circle cx='10' cy='100' r='.4'/><circle cx='150' cy='150' r='.4'/><circle cx='95' cy='145' r='.4'/><circle cx='140' cy='110' r='.4'/></g></svg>"),
+                /* Dégradé bleu spatial */
+            linear-gradient(180deg, #0a1b3d 0%, #08132d 55%, #050b1a 100%);
+    background-repeat: repeat, repeat, no-repeat;
+    background-size: 280px 280px, 420px 420px, auto;
+    background-position: 0 0, 140px 70px, 0 0;
+
+    /* Styles globaux existants */
+    color: #ffffff;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+}
+
+/* Optionnel: meilleure prise en charge des barres d’outils mobiles */
+@supports (height: 100svh) {
+    body { min-height: 100svh; }
+}
+
+
+a{color:var(--otacos-orange);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Header */
+.site-header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(10,10,16,.6);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+.container{
+    width:min(1120px, 92vw);
+    margin:0 auto;
+    padding:0 0;
+}
+.nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 0;
+}
+.brand{
+    display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.2px;
+}
+.brand-logo{
+    width:36px; height:36px; border-radius:50%;
+    background:
+            conic-gradient(from 0deg, var(--otacos-orange), #ff934a 40%, var(--otacos-orange) 80%, var(--otacos-orange)) border-box;
+    border:2px solid rgba(255,255,255,.15);
+    position:relative; overflow:hidden;
+    box-shadow:0 4px 14px rgba(243,112,33,.4);
+}
+.brand small{display:block; color:var(--muted); font-weight:600; line-height:1}
+.nav-links{
+    display:flex; gap:18px; align-items:center;
+}
+.nav-links a{
+    color:#f1f1f1; font-weight:600; padding:8px 10px; border-radius:8px;
+}
+.nav-links a:hover{
+    background:rgba(255,255,255,.06);
+    text-decoration:none;
+}
+
+/* Hero with starfield */
+.hero{
+    position:relative;
+    padding:64px 0 56px;
+    overflow:hidden;
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+.stars, .stars2, .stars3{
+    position:absolute; inset:0; pointer-events:none; z-index:-1;
+    background:transparent;
+}
+/* Simple star layers */
+.stars::before,
+.stars2::before,
+.stars3::before{
+    content:"";
+    position:absolute; inset:-50% -50%;
+    background-repeat:repeat;
+    background-image:
+            radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.9) 50%, transparent 52%),
+            radial-gradient(1.5px 1.5px at 70% 60%, rgba(255,255,255,.8) 50%, transparent 52%),
+            radial-gradient(1.2px 1.2px at 40% 80%, rgba(255,255,255,.7) 50%, transparent 52%),
+            radial-gradient(1.8px 1.8px at 85% 20%, rgba(255,255,255,.75) 50%, transparent 52%),
+            radial-gradient(1.4px 1.4px at 15% 75%, rgba(255,255,255,.7) 50%, transparent 52%);
+    animation: drift 120s linear infinite;
+    opacity:.6;
+}
+.stars2::before{animation-duration:170s; opacity:.5; filter:blur(.3px)}
+.stars3::before{animation-duration:220s; opacity:.35; filter:blur(.6px)}
+@keyframes drift{
+    from{transform:translate3d(0,0,0)}
+    to{transform:translate3d(25%, 25%, 0)}
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap:36px;
+    align-items:center;
+}
+@media (max-width: 920px){
+    .hero-grid{grid-template-columns:1fr}
+}
+.badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.08);
+    padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
+    font-weight:600; color:#f5f5f5; margin-bottom:12px;
+}
+.badge .dot{
+    width:8px; height:8px; border-radius:50%; background:var(--otacos-orange);
+    box-shadow:0 0 0 4px rgba(243,112,33,.15);
+}
+.hero h1{
+    margin:10px 0 12px; font-size:clamp(28px, 5vw, 44px); line-height:1.08;
+    font-weight:900;
+}
+.hero p.lead{
+    color:#f0edea; opacity:.9; font-size:clamp(16px, 2.1vw, 18px);
+}
+.cta-row{display:flex; gap:14px; margin-top:18px; flex-wrap:wrap}
+.btn{
+    appearance:none; border:none; cursor:pointer;
+    padding:12px 18px; border-radius:12px; font-weight:800; letter-spacing:.2px;
+    transition:transform .06s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;
+}
+.btn:disabled{opacity:.6; cursor:wait}
+.btn-primary{
+    background:linear-gradient(180deg, #ff8a3d, var(--otacos-orange));
+    color:#fff;
+    box-shadow:0 8px 24px rgba(243,112,33,.45);
+}
+.btn-primary:hover{transform:translateY(-1px); box-shadow:0 12px 28px rgba(243,112,33,.55)}
+.btn-secondary{
+    background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.18)
+}
+.meta{
+    display:flex; gap:22px; margin-top:12px; color:#e9e9e9; opacity:.85; flex-wrap:wrap
+}
+.meta b{color:var(--otacos-orange)}
+.hero-card{
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--radius);
+    padding:18px; box-shadow:var(--shadow);
+    position:relative; overflow:hidden;
+}
+.rocket{
+    width:100%; aspect-ratio:1.1/1; display:block;
+}
+/* Simple rocket illustration */
+.rocket svg{width:100%; height:auto; display:block; filter:drop-shadow(0 16px 30px rgba(0,0,0,.45))}
+.rocket .flame{transform-origin:50% 50%; animation:flame 0.12s infinite alternate}
+.orbit{
+    position:absolute; inset:auto -30% -30% -30%;
+    height:220px; background: radial-gradient(200px 140px at 15% 50%, rgba(255,255,255,.1), transparent 70%);
+    pointer-events:none; transform:rotate(-8deg);
+}
+
+/* Sections */
+section{padding:56px 0}
+.section-title{
+    font-size:28px; font-weight:900; margin:0 0 6px;
+}
+.section-sub{color:#f0edea; opacity:.88; margin:0 0 22px}
+.rules{
+    display:grid; grid-template-columns:1fr 1fr; gap:18px;
+}
+@media (max-width: 920px){.rules{grid-template-columns:1fr}}
+.rule{
+    background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:14px; padding:16px 16px;
+}
+.rule h4{margin:0 0 8px; font-size:18px}
+.rule p{margin:0; color:#ddd; opacity:.9}
+
+/* Form */
+.card{
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);
+}
+form{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+@media (max-width: 720px){form{grid-template-columns:1fr}}
+.field{display:flex; flex-direction:column; gap:8px;}
+label{font-weight:700}
+.help{font-size:12px; color:#e9e9e9; opacity:.8}
+input, select, textarea{
+    background:#0f1328; color: #fff; border:1px solid rgba(255,255,255,.14);
+    border-radius:10px; padding:12px 12px; outline:none; transition:border-color .15s, box-shadow .15s;
+}
+input::placeholder{color:#c9c9c9; opacity:.7}
+input:focus, select:focus, textarea:focus{
+    border-color:var(--focus);
+    box-shadow:0 0 0 4px rgba(103,168,255,.18);
+}
+.invalid input, .invalid select, .invalid textarea{
+    border-color:var(--error); box-shadow:0 0 0 4px rgba(255,77,79,.15);
+}
+.error-text{color:var(--error); font-size:12px; margin-top:-4px}
+.form-actions{
+    grid-column:1/-1; display:flex; gap:12px; align-items:center; justify-content:flex-start; margin-top:6px
+}
+
+/* Toast / Modal */
+.toast{
+    position:fixed; right:20px; bottom:20px; z-index:100;
+    background:#101423; border:1px solid rgba(255,255,255,.12);
+    color:#fff; padding:12px 14px; border-radius:12px;
+    box-shadow:var(--shadow); display:none;
+}
+.toast.show{display:block}
+.toast.success{border-color:rgba(43,182,115,.35)}
+.toast.error{border-color:rgba(255,77,79,.35)}
+
+.footer{
+    padding:28px 0 48px; color:#d6d6d6; opacity:.9; font-size:14px
+}
+.note{
+    margin-top:10px; color:#cfcfcf; opacity:.85
+}
+.tag{
+    display:inline-block; padding:6px 10px; border:1px dashed rgba(255,255,255,.2);
+    border-radius:10px; font-weight:700; color:#ffe;
+    background:rgba(255,255,255,.04)
+}
+/* Base footer (reprend/complète ton style actuel) */
+.site-footer {
+    margin-top: auto;
+    color: #e2e8f0;
+    background: #0f172a;
+    padding: 2rem 1.25rem;
+    border-top: 1px solid rgba(148,163,184,.2);
+    display: grid;
+    gap: 1.5rem;
+}
+.footer-top { display: grid; gap: 2rem; }
+.footer-brand .brand-name { font-size: 1.125rem; }
+.footer-brand .brand-tagline { color: #94a3b8; margin-top: .25rem; }
+
+.footer-sections {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2rem;
+}
+.footer-col h3 {
+    font-size: .95rem; margin: 0 0 .75rem; color: #cbd5e1;
+}
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.footer-col a, .linklike, .btn-link {
+    color: #93c5fd; text-decoration: none; background: none; border: none; padding: 0; cursor: pointer; font: inherit;
+}
+.footer-col a:hover, .footer-col a:focus,
+.linklike:hover, .linklike:focus, .btn-link:hover, .btn-link:focus { text-decoration: underline; }
+
+.social-heading { font-size: .85rem; margin: 1rem 0 .5rem; color: #94a3b8; }
+.social-list { list-style: none; padding: 0; margin: 0; display: flex; gap: .75rem; flex-wrap: wrap; }
+.social-link { display: inline-flex; align-items: center; gap: .4rem; color: #e2e8f0; }
+.icon { width: 1rem; height: 1rem; display: inline-block; }
+
+.footer-bottom {
+    border-top: 1px solid rgba(148,163,184,.2);
+    padding-top: 1rem;
+    color: #94a3b8;
+    font-size: .875rem;
+}
+
+/* Accordéons légaux */
+.legal-item {
+    border: 1px solid rgba(148,163,184,.25);
+    border-radius: .5rem;
+    background: rgba(30,41,59,.5);
+    margin-bottom: .75rem;
+    overflow: hidden;
+}
+.legal-item > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: .75rem .9rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    position: relative;
+}
+.legal-item > summary::marker { display: none; }
+.legal-item > summary::after {
+    content: '▸';
+    position: absolute;
+    right: .9rem;
+    transition: transform .2s ease;
+}
+.legal-item[open] > summary::after { transform: rotate(90deg); }
+.legal-content { padding: .25rem .9rem .9rem; color: #cbd5e1; }
+.legal-content ul { padding-left: 1rem; }
+.legal-content li { margin: .35rem 0; }
+.legal-disclaimer { margin: .5rem 0 0; font-size: .85rem; color: #94a3b8; }
+
+.accordion-controls { display: flex; gap: .5rem; margin-bottom: .5rem; }
+.btn-accordion {
+    background: rgba(148,163,184,.12);
+    color: #e2e8f0;
+    border: 1px solid rgba(148,163,184,.28);
+    border-radius: .375rem;
+    padding: .35rem .6rem;
+    font-size: .85rem;
+}
+.btn-accordion:hover { background: rgba(148,163,184,.2); }
+
+/* Responsive */
+@media (min-width: 640px) {
+    .footer-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+    .footer-top { grid-template-columns: 1fr 3fr; }
+    .footer-sections { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+
+/* Cartes / panneaux dans le contenu (pas dans le header/footer) */
+:where(main, section, .hero) :is(.hero-card, .card, .panel, .box, .callout, .form-card, .modal, .toast) {
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+}
+
+:where(main, section, .hero) :is(input, textarea, select, .btn.btn-secondary):focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+/* ——— Affinage opacité: bouton “Voir le règlement”, cartes participation, accordéon règlement ——— */
+
+/* Bouton secondaire (ex: “Voir le règlement”) avec plus d’opacité dans le contenu, pas dans header/footer */
+:where(main, section, .hero) a.btn.btn-secondary,
+:where(main, section, .hero) button.btn.btn-secondary {
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+}
+:where(main, section, .hero) a.btn.btn-secondary:hover,
+:where(main, section, .hero) a.btn.btn-secondary:focus-visible,
+:where(main, section, .hero) button.btn.btn-secondary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+/* Cartes de la section participation (robuste aux différentes classes) */
+:where(#participer, .participation) :is(
+  .card,
+  [class*="card"],
+  .form-card,
+  .step-card,
+  .prize-card,
+  .panel,
+  .box
+) {
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    border-radius: 12px;
+}
+
+/* Accordéon “Règlement détaillé” (summary + contenu) */
+#reglement :is(details, .accordion, .accordion-item) {
+    border-radius: 12px;
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+}
+
+/* Header de l’accordéon (summary ou .accordion-header) plus lisible */
+#reglement :is(summary, .accordion-header) {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    list-style: none;
+}
+#reglement summary::-webkit-details-marker { display: none; }
+
+
+/* Corps de l’accordéon */
+#reglement :is(.accordion-content, details > div, details > section, details > article) {
+    padding: 1rem;
+    color: #0b1224;
+}
+
+/* États focus accessibles */
+#reglement :is(summary, .accordion-header):focus-visible,
+#reglement :is(.accordion-content, details) :is(a, button, input, select, textarea):focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+/* Animation flamme réacteur (SVG) */
+.rocket svg .flame,
+.rocket svg .flame-glow {
+    transform-box: fill-box;
+    transform-origin: 50% 0%; /* ancré en haut de la flamme */
+}
+
+.rocket svg .flame {
+    animation: flame-flicker 120ms infinite alternate ease-in-out;
+    filter: drop-shadow(0 8px 18px rgba(243,112,33,0.55));
+}
+
+.rocket svg .flame-2 { animation-duration: 140ms; }
+.rocket svg .flame-3 { animation-duration: 160ms; opacity: 0.8; }
+.rocket svg .flame-glow { animation: flame-glow 220ms infinite alternate ease-in-out; opacity: 0.6; }
+
+@keyframes flame-flicker {
+    0%   { transform: translateY(0px) scaleY(1)   scaleX(1);   opacity: 1; }
+    100% { transform: translateY(2px) scaleY(1.12) scaleX(0.98); opacity: 0.95; }
+}
+
+@keyframes flame-glow {
+    0%   { transform: translateY(0px) scale(1);   opacity: 0.55; }
+    100% { transform: translateY(1px) scale(1.05); opacity: 0.7; }
+}
